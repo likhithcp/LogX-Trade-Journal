@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
+import LogXLogo from "@/components/LogXLogo";
 
 import LandingPage from "@/pages/LandingPage";
 import LoginPage from "@/pages/LoginPage";
@@ -37,49 +38,71 @@ function LoadingSplash() {
       key="splash"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-background"
+      transition={{ duration: 0.6 }}
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black overflow-hidden"
     >
-      <motion.div
-        initial={{ scale: 0.6, opacity: 0, rotate: -10 }}
-        animate={{ scale: 1, opacity: 1, rotate: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-20 h-20 rounded-2xl bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center font-sans font-bold text-white text-3xl shadow-2xl shadow-emerald-500/30"
-      >
-        LX
-      </motion.div>
+      {/* ambient radial glow */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle at center, rgba(0,255,174,0.08), transparent 60%)",
+        }}
+      />
 
+      <div className="relative flex items-center gap-4">
+        {/* Logo: starts centered, shifts left after the wordmark appears */}
+        <motion.div
+          initial={{ x: 0 }}
+          animate={{ x: 0 }}
+          transition={{ duration: 0.6, delay: 1.6, ease: "easeOut" }}
+        >
+          <LogXLogo size={110} />
+        </motion.div>
+
+        {/* Wordmark: hidden width at start, then expands and fades in */}
+        <motion.div
+          initial={{ opacity: 0, x: -20, width: 0 }}
+          animate={{ opacity: 1, x: 0, width: "auto" }}
+          transition={{
+            opacity: { duration: 0.6, delay: 1.8 },
+            x: { duration: 0.6, delay: 1.8, ease: "easeOut" },
+            width: { duration: 0.5, delay: 1.7, ease: "easeOut" },
+          }}
+          className="overflow-hidden whitespace-nowrap"
+        >
+          <div
+            className="text-5xl font-sans font-bold tracking-tight text-white"
+            style={{ filter: "drop-shadow(0 0 12px rgba(0,255,174,0.4))" }}
+          >
+            Log<span style={{ color: "#00ffae" }}>X</span>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* tagline */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.35, duration: 0.5 }}
-        className="mt-6 text-2xl font-sans font-semibold tracking-tight text-foreground"
-      >
-        LogX
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.7 }}
-        transition={{ delay: 0.55, duration: 0.5 }}
-        className="mt-1 text-xs font-sans uppercase tracking-[0.3em] text-muted-foreground"
+        animate={{ opacity: 0.55, y: 0 }}
+        transition={{ duration: 0.6, delay: 2.4 }}
+        className="absolute bottom-[28%] left-1/2 -translate-x-1/2 text-[11px] font-sans uppercase tracking-[0.4em] text-[#00ffae]"
       >
         Trade · Analyze · Edge
       </motion.div>
 
-      <motion.div
-        initial={{ width: 0 }}
-        animate={{ width: 160 }}
-        transition={{ delay: 0.75, duration: 1.0, ease: "easeInOut" }}
-        className="mt-8 h-[2px] bg-gradient-to-r from-transparent via-[#00c896] to-transparent"
-      />
-
-      <div className="mt-3 flex items-center gap-1.5">
+      {/* pulsing dots */}
+      <div className="absolute bottom-[20%] left-1/2 -translate-x-1/2 flex items-center gap-2">
         {[0, 1, 2].map((i) => (
           <motion.div
             key={i}
-            className="w-1.5 h-1.5 rounded-full bg-[#00c896]"
-            animate={{ opacity: [0.2, 1, 0.2], scale: [0.8, 1.1, 0.8] }}
-            transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.18 }}
+            className="w-1.5 h-1.5 rounded-full bg-[#00ffae]"
+            animate={{ opacity: [0.2, 1, 0.2], scale: [0.8, 1.2, 0.8] }}
+            transition={{
+              duration: 1.2,
+              repeat: Infinity,
+              delay: i * 0.18,
+              ease: "easeInOut",
+            }}
           />
         ))}
       </div>
@@ -91,7 +114,7 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 1800);
+    const t = setTimeout(() => setLoading(false), 3200);
     return () => clearTimeout(t);
   }, []);
 

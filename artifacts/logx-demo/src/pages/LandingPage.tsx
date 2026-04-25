@@ -3,6 +3,7 @@ import { Play } from "lucide-react";
 import { motion } from "framer-motion";
 import { FiTrendingUp } from "react-icons/fi";
 import { TbChartRadar } from "react-icons/tb";
+import LogXLogo from "@/components/LogXLogo";
 
 export default function LandingPage() {
   return (
@@ -10,10 +11,8 @@ export default function LandingPage() {
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 h-16 bg-card/95 backdrop-blur z-50 border-b border-white/5 px-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center font-mono font-bold text-white text-sm">
-            LX
-          </div>
-          <span className="font-semibold text-lg">LogX</span>
+          <LogXLogo size={36} />
+          <span className="font-semibold text-lg">Log<span className="text-[#00ffae]">X</span></span>
         </div>
         <div className="hidden md:flex items-center gap-6 text-sm text-muted-foreground">
           <a href="#" className="hover:text-foreground transition-colors">Product</a>
@@ -188,8 +187,8 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="py-12 px-6 border-t border-white/5 bg-card text-center space-y-6">
         <div className="flex justify-center items-center gap-2">
-          <div className="w-6 h-6 rounded bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center font-mono font-bold text-white text-[10px]">LX</div>
-          <span className="font-bold">LogX</span>
+          <LogXLogo size={28} />
+          <span className="font-bold">Log<span className="text-[#00ffae]">X</span></span>
         </div>
         <div className="text-sm text-muted-foreground">
           Made for Borker traders in India 🇮🇳

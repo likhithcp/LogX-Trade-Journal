@@ -3,6 +3,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { SiGoogle } from "react-icons/si";
 import { useState, useRef, useEffect } from "react";
 import { SEED } from "@/data/seed";
+import LogXLogo from "@/components/LogXLogo";
 
 export default function LoginPage() {
   const [, setLocation] = useLocation();
@@ -90,10 +91,10 @@ export default function LoginPage() {
       {/* Left Panel */}
       <div className="hidden lg:flex w-[40%] bg-card border-r border-white/5 flex-col justify-between p-12">
         <div>
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center font-mono font-bold text-white text-xl mb-12">
-            LX
+          <div className="mb-12">
+            <LogXLogo size={56} />
           </div>
-          <h1 className="text-4xl font-serif mb-2">Welcome back.</h1>
+          <h1 className="text-4xl font-serif mb-2 font-bold">Welcome back.</h1>
           <p className="text-muted-foreground text-lg">Your edge is waiting.</p>
         </div>
 
@@ -112,10 +113,10 @@ export default function LoginPage() {
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-sm space-y-8">
           <div className="text-center lg:hidden mb-12">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center font-mono font-bold text-white text-xl mx-auto mb-4">
-              LX
+            <div className="mx-auto mb-4 w-fit">
+              <LogXLogo size={48} />
             </div>
-            <h1 className="text-2xl font-serif">Welcome back</h1>
+            <h1 className="text-2xl font-serif font-bold">Welcome back</h1>
           </div>
 
           <div>

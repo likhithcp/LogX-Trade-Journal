@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { LayoutDashboard, ClipboardList, Clock, BarChart2, Tag, Settings } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import LogXLogo from "@/components/LogXLogo";
 
 export default function AppShell({ children, pageTitle }: { children: React.ReactNode, pageTitle: string }) {
   const [location] = useLocation();
@@ -17,10 +18,8 @@ export default function AppShell({ children, pageTitle }: { children: React.Reac
     <div className="flex h-screen w-full bg-background overflow-hidden">
       {/* Sidebar */}
       <div className="w-16 flex-shrink-0 bg-card border-r border-white/5 flex flex-col items-center py-4 z-20 relative">
-        <Link href="/" className="mb-8">
-          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center font-mono font-bold text-white text-sm cursor-pointer shadow-lg hover:opacity-90 transition-opacity">
-            LX
-          </div>
+        <Link href="/" className="mb-8 flex items-center justify-center">
+          <LogXLogo size={38} />
         </Link>
 
         <div className="flex-1 w-full flex flex-col items-center gap-2">
