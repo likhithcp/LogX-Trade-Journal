@@ -70,7 +70,7 @@ export default function ScatterPlot({ data, width = 600, height = 220 }: Scatter
 
     // Labels
     ctx.fillStyle = '#8b9ab0';
-    ctx.font = '9px "IBM Plex Mono"';
+    ctx.font = '9px "DM Sans"';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
     

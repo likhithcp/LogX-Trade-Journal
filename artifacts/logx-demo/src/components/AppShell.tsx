@@ -77,7 +77,7 @@ export default function AppShell({ children, pageTitle }: { children: React.Reac
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2 px-3 py-1 rounded-full border border-white/5 bg-white/[0.02]">
               <div className="w-2 h-2 rounded-full bg-[#00c896] animate-pulse" />
-              <span className="font-sans text-xs text-muted-foreground">Zerodha Live</span>
+              <span className="font-sans text-xs text-muted-foreground">Borker Live</span>
             </div>
             
             <div className="font-mono text-xs text-muted-foreground border-l border-white/10 pl-4">

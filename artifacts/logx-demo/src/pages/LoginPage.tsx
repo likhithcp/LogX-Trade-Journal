@@ -139,7 +139,7 @@ export default function LoginPage() {
               <label className="text-sm font-medium text-muted-foreground">Email</label>
               <input 
                 type="email" 
-                defaultValue="trader@zerodha.demo"
+                defaultValue="trader@borker.demo"
                 className="w-full bg-card border border-white/10 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all text-sm"
                 required
               />

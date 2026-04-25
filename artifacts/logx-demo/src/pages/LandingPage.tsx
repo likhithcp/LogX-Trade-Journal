@@ -1,6 +1,8 @@
 import { Link } from "wouter";
 import { Play } from "lucide-react";
 import { motion } from "framer-motion";
+import { FiTrendingUp } from "react-icons/fi";
+import { TbChartRadar } from "react-icons/tb";
 
 export default function LandingPage() {
   return (
@@ -32,24 +34,24 @@ export default function LandingPage() {
       <section className="pt-32 pb-20 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
         <div className="space-y-6">
           <div className="inline-block px-3 py-1 rounded-full border border-primary text-primary text-[10px] font-mono uppercase tracking-wider bg-primary/5">
-            For Zerodha Traders
+            For Borker Traders
           </div>
-          <h1 className="text-5xl md:text-6xl font-serif leading-tight">
+          <h1 className="text-5xl md:text-6xl font-serif leading-tight font-bold">
             Trade smarter.<br />Understand yourself.
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-md">
-            LogX auto-imports your Zerodha trades, lets you tag every decision, and tells you exactly which mental state makes you money — and which one costs you.
+            LogX auto-imports your Borker trades, lets you tag every decision, and tells you exactly which mental state makes you money — and which one costs you.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 pt-2">
             <Link href="/login" className="bg-primary text-primary-foreground px-6 py-3 rounded-md font-medium text-center hover:bg-primary/90 transition-colors">
-              Connect Zerodha — It's Free
+              Connect Borker — It's Free
             </Link>
             <button className="flex items-center justify-center gap-2 px-6 py-3 rounded-md font-medium text-foreground bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
               <Play className="w-4 h-4" /> Watch Demo
             </button>
           </div>
           <div className="text-sm text-muted-foreground pt-4">
-            Joined by 340+ Zerodha traders · No credit card required
+            Joined by 340+ Borker traders · No credit card required
           </div>
         </div>
 
@@ -59,11 +61,8 @@ export default function LandingPage() {
           transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
         >
           <div className="space-y-4">
-            <div className="h-24 w-full rounded-lg bg-gradient-to-r from-[#3b8bfa]/20 to-[#00c896]/20 border border-white/5 relative overflow-hidden flex items-end">
-              <svg width="100%" height="80%" preserveAspectRatio="none" viewBox="0 0 100 100">
-                <path d="M0,100 L0,50 L20,60 L40,30 L60,40 L80,10 L100,20 L100,100 Z" fill="rgba(0,200,150,0.1)" />
-                <path d="M0,50 L20,60 L40,30 L60,40 L80,10 L100,20" fill="none" stroke="#00c896" strokeWidth="2" />
-              </svg>
+            <div className="h-24 w-full rounded-lg bg-gradient-to-r from-[#3b8bfa]/20 to-[#00c896]/20 border border-white/5 relative overflow-hidden flex items-center justify-center">
+              <FiTrendingUp className="w-16 h-16 text-[#00c896]" />
             </div>
             <div className="space-y-2">
               <div className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/5">
@@ -90,10 +89,7 @@ export default function LandingPage() {
           </div>
           
           <div className="absolute -right-8 -top-8 w-24 h-24 rounded-xl bg-card border border-white/10 shadow-xl flex items-center justify-center overflow-hidden">
-             <svg viewBox="0 0 100 100" className="w-16 h-16 opacity-50">
-               <polygon points="50,10 90,38 75,85 25,85 10,38" fill="rgba(0,200,150,0.2)" stroke="#00c896" strokeWidth="2"/>
-               <polygon points="50,20 80,45 65,75 35,75 20,45" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1"/>
-             </svg>
+             <TbChartRadar className="w-14 h-14 text-[#00c896] opacity-70" />
           </div>
         </motion.div>
       </section>
@@ -115,7 +111,7 @@ export default function LandingPage() {
         </div>
         <div className="bg-card border border-white/5 rounded-2xl p-8 flex items-center justify-center">
            <div className="flex items-center gap-4 text-muted-foreground font-mono text-xs">
-              <div className="p-4 rounded-xl bg-white/5 border border-white/10">Zerodha</div>
+              <div className="p-4 rounded-xl bg-white/5 border border-white/10">Borker</div>
               <motion.div animate={{ x: [0, 10, 0] }} transition={{ repeat: Infinity, duration: 1.5 }}>→</motion.div>
               <div className="p-4 rounded-xl bg-primary/10 border border-primary/30 text-primary">LogX</div>
               <motion.div animate={{ x: [0, 10, 0] }} transition={{ repeat: Infinity, duration: 1.5, delay: 0.2 }}>→</motion.div>
@@ -174,7 +170,7 @@ export default function LandingPage() {
       <section className="py-24 px-6 max-w-7xl mx-auto">
         <div className="grid md:grid-cols-3 gap-6">
           {[
-            { quote: "I didn't know my best trades always happened when my Stress was below 3. LogX showed me that in week one.", name: "Rahul S.", title: "Zerodha trader since 2019" },
+            { quote: "I didn't know my best trades always happened when my Stress was below 3. LogX showed me that in week one.", name: "Rahul S.", title: "Borker trader since 2019" },
             { quote: "The FOMO tag alone saved me ₹40,000 last month. When I see it, I close the order window.", name: "Priya K.", title: "Options trader" },
             { quote: "Journey replay is the most useful feature I've ever used in any trading tool. Period.", name: "Arjun M.", title: "Positional trader" }
           ].map((item, i) => (
@@ -196,7 +192,7 @@ export default function LandingPage() {
           <span className="font-bold">LogX</span>
         </div>
         <div className="text-sm text-muted-foreground">
-          Made for Zerodha traders in India 🇮🇳
+          Made for Borker traders in India 🇮🇳
         </div>
         <div className="text-xs text-muted-foreground/50">
           © 2025 LogX · logxapp.in · Trade · Analyze · Edge

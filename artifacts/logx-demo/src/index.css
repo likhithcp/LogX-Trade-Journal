@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -111,8 +111,8 @@
   --sidebar-ring: 162 100% 39%;
   
   --app-font-sans: 'DM Sans', sans-serif;
-  --app-font-serif: 'DM Serif Display', Georgia, serif;
-  --app-font-mono: 'IBM Plex Mono', monospace;
+  --app-font-serif: 'DM Sans', sans-serif;
+  --app-font-mono: 'DM Sans', sans-serif;
   --radius: 0.625rem; /* 10px */
 
   /* Semantic colors (raw hex for inline use) */
