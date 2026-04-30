@@ -1,0 +1,10 @@
+{
+  "buildCommand": "pnpm -C artifacts/api-server run build",
+  "installCommand": "pnpm install",
+  "functions": {
+    "artifacts/api-server/api/index.ts": {
+      "runtime": "nodejs20.x"
+    }
+  },
+  "routes": [{ "src": "/(.*)", "dest": "artifacts/api-server/api/index.ts" }]
+}
